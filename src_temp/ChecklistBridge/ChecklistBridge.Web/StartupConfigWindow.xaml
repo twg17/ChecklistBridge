@@ -1,0 +1,125 @@
+<Window x:Class="ChecklistBridge.Web.StartupConfigWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Настройка запуска — Редактор бизнес-процессов"
+        Height="585" Width="580"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Topmost="True"
+        Icon="/Assets/app.ico"
+        Background="#F8FAFC">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+            <Image Source="/Assets/logo.png" Width="38" Height="38" Margin="0,0,12,0" />
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Настройка запуска веб-шлюза" FontSize="16" FontWeight="Bold" Foreground="#0F172A" />
+                <TextBlock Text="Укажите базу 1С, логин и пароль или запустите сервер без 1С — затем откроется консоль CMD." FontSize="11.5" Foreground="#475569" Margin="0,2,0,0" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Сетевые параметры -->
+        <Border Grid.Row="1" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Порт веб-сервера:" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,10,0" />
+                <TextBox Grid.Column="1" x:Name="PortBox" Text="5000" Padding="8,5" FontSize="12" />
+                <CheckBox Grid.Column="2" x:Name="AllowNetworkCheck" Content="Разрешить доступ по сети (0.0.0.0)" VerticalAlignment="Center" Margin="14,0,0,0" FontSize="12" Foreground="#334155" />
+            </Grid>
+        </Border>
+
+        <!-- Параметры 1С (необязательно) -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+            <StackPanel>
+                <CheckBox x:Name="DisableOneSCheck"
+                          Content="Запустить без подключения к 1С (локальный режим — поля ниже необязательны)"
+                          FontSize="12" FontWeight="SemiBold" Foreground="#92400E" Margin="0,0,0,10"
+                          Checked="DisableOneSCheck_Changed" Unchecked="DisableOneSCheck_Changed" />
+
+                <StackPanel x:Name="OneSFieldsPanel">
+                    <DockPanel Margin="0,0,0,4">
+                        <TextBlock Text="Папка платформы 1С (где 1cv8.exe / comcntr.dll, необязательно):" FontSize="12" Foreground="#334155" />
+                        <Button Content="Из реестра" HorizontalAlignment="Right" Padding="8,2" FontSize="11"
+                                Background="#E2E8F0" Foreground="#334155" BorderThickness="0" Cursor="Hand" Click="SuggestPlatform_Click" />
+                    </DockPanel>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="PlatformPathBox" Padding="8,5" FontSize="12" />
+                        <Button Grid.Column="1" Content="Обзор…" Padding="12,5" Margin="8,0,0,0" Background="#334155" Foreground="White" BorderThickness="0" Cursor="Hand" Click="BrowsePlatform_Click" />
+                    </Grid>
+
+                    <TextBlock Text="Папка информационной базы 1С (где 1Cv8.1CD, необязательно):" FontSize="12" Foreground="#334155" Margin="0,0,0,4" />
+                    <Grid Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="InfobasePathBox" Padding="8,5" FontSize="12" />
+                        <Button Grid.Column="1" Content="Обзор…" Padding="12,5" Margin="8,0,0,0" Background="#334155" Foreground="White" BorderThickness="0" Cursor="Hand" Click="BrowseInfobase_Click" />
+                    </Grid>
+
+                    <CheckBox x:Name="UseDemoBaseCheck" Content="Использовать встроенную демо-базу при отсутствии своей базы" FontSize="12" Foreground="#334155" Margin="0,0,0,8" Checked="UseDemoBaseCheck_Changed" Unchecked="UseDemoBaseCheck_Changed" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Логин 1С (необязательно):" FontSize="12" Foreground="#334155" Margin="0,0,0,4" />
+                            <TextBox x:Name="UsernameBox" Padding="8,5" FontSize="12" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Пароль 1С (необязательно, DPAPI):" FontSize="12" Foreground="#334155" Margin="0,0,0,4" />
+                            <PasswordBox x:Name="PasswordBox" Padding="8,5" FontSize="12" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Статус проверки -->
+        <Border Grid.Row="3" x:Name="StatusBorder" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBlock x:Name="StatusText" TextWrapping="Wrap" FontSize="12" Foreground="#475569"
+                           Text="Нажмите «Запустить сервер» или «Запустить без 1С» — после настройки откроется консольное окно сервера." />
+            </ScrollViewer>
+        </Border>
+
+        <StackPanel Grid.Row="4" Margin="0,0,0,10">
+            <CheckBox x:Name="OpenBrowserCheck"
+                      Content="Открыть веб-интерфейс в браузере сразу после запуска сервера"
+                      IsChecked="True" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,0,4" />
+            <CheckBox x:Name="ShowAgainCheck"
+                      Content="Показывать это мини-окно при следующем ручном запуске сервера"
+                      IsChecked="True" FontSize="11.5" Foreground="#475569" />
+        </StackPanel>
+
+        <!-- Кнопки -->
+        <Grid Grid.Row="5">
+            <Button Content="Запустить без 1С" HorizontalAlignment="Left" Padding="12,7"
+                    Background="#FEF3C7" Foreground="#92400E" BorderBrush="#F59E0B" BorderThickness="1"
+                    FontWeight="SemiBold" Cursor="Hand" Click="StartWithoutOneS_Click" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Отмена" Padding="14,7" Margin="0,0,8,0" Background="#E2E8F0" Foreground="#0F172A" BorderThickness="0" Cursor="Hand" Click="Cancel_Click" />
+                <Button Content="Запустить сервер" Padding="16,7" Background="#2563EB" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Click="StartServer_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

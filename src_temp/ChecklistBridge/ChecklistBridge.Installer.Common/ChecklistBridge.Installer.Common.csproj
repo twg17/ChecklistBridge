@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyTitle>Редактор бизнес-процессов — Общий модуль установщика (ДЕМО ВЕРСИЯ)</AssemblyTitle>
+    <Description>Общая логика развёртывания, проверок, отката и интерфейса установщиков ChecklistBridge (ДЕМО ВЕРСИЯ).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ChecklistBridge.Core\ChecklistBridge.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\Assets\app.ico" Link="Assets\app.ico" />
+    <Resource Include="..\Assets\logo.png" Link="Assets\logo.png" />
+  </ItemGroup>
+
+</Project>

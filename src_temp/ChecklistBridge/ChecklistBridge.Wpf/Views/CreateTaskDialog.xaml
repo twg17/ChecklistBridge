@@ -1,0 +1,47 @@
+<Window x:Class="ChecklistBridge.Wpf.Views.CreateTaskDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Создание / назначение задачи по чек-листу" 
+        Height="430" Width="500" 
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="#F8FAFC">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="Описание / название задачи:" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,5" />
+            <TextBox x:Name="TaskDescriptionBox" Padding="8,6" FontSize="13" Text="Проверка готовности сборки" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBlock Text="Источник пунктов (шаблон или свои пункты вручную):" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,5" />
+            <ComboBox x:Name="TemplateComboBox" Padding="8,6" FontSize="13" DisplayMemberPath="Description" SelectedValuePath="Id" SelectionChanged="TemplateComboBox_SelectionChanged" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" x:Name="CustomStepsPanel" Margin="0,0,0,12" Visibility="Collapsed">
+            <TextBlock Text="Пункты задачи вручную (каждый пункт с новой строки):" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4" />
+            <TextBox x:Name="CustomStepsBox" Height="95" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Padding="8,6" FontSize="12"
+                     Text="Проверить стенд&#10;Зафиксировать ответ" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,12">
+            <TextBlock Text="Вводная заметка / ответ (необязательно):" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4" />
+            <TextBox x:Name="ResultNoteBox" Padding="8,5" FontSize="12" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" Padding="14,8" Margin="0,0,10,0" Background="#E2E8F0" BorderThickness="0" Click="CancelButton_Click" />
+            <Button Content="✓ Создать задачу" Padding="16,8" Background="#2563EB" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="SaveButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,45 @@
+<Window x:Class="ChecklistBridge.Wpf.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="О программе — Редактор бизнес-процессов"
+        Height="410" Width="540"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/app.ico"
+        Background="#F8FAFC">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <Image Source="/Assets/logo.png" Width="64" Height="64" Margin="0,0,16,0" />
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Редактор бизнес-процессов" FontSize="19" FontWeight="Bold" Foreground="#0F172A" />
+                <TextBlock Text="Система ChecklistBridge • Версия 1.0.0 (сборка 1.0.0.0)" FontSize="12" Foreground="#475569" Margin="0,4,0,0" />
+                <TextBlock Text="Разработчики: Максим, Данил, Григорий" FontSize="12" Foreground="#334155" Margin="0,3,0,0" />
+                <TextBlock FontSize="12" Margin="0,2,0,0">
+                    <Run Text="GitHub: " Foreground="#475569" />
+                    <Hyperlink NavigateUri="https://github.com/twg17/ChecklistBridge" RequestNavigate="GitHubLink_RequestNavigate">https://github.com/twg17/ChecklistBridge</Hyperlink>
+                </TextBlock>
+            </StackPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="14">
+            <StackPanel>
+                <TextBlock Text="Сведения о демонстрационной версии и архитектуре" FontWeight="SemiBold" FontSize="13" Foreground="#0F172A" Margin="0,0,0,8" />
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#334155" Margin="0,0,0,8"
+                           Text="Данный клиент предназначен для визуального проектирования бизнес-процессов, работы со схемами регламентов, управления задачами и синхронизации с веб-шлюзом и 1С:Предприятие." />
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#334155" Margin="0,0,0,10"
+                           Text="В демонстрационной версии доступна вся функциональность без ограничений по количеству блоков и сроку работы; при недоступности 1С автоматически используется автономный демо-режим." />
+                <TextBlock x:Name="PathsInfoText" TextWrapping="Wrap" FontSize="11" Foreground="#64748B" FontFamily="Consolas" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Закрыть" Width="110" Padding="10,7" Background="#0F172A" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Click="Close_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

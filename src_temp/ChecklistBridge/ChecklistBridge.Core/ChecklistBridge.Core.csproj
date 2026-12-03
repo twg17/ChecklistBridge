@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyTitle>Редактор бизнес-процессов — Ядро (ДЕМО ВЕРСИЯ)</AssemblyTitle>
+    <Description>Общая библиотека моделей, конфигурации, DPAPI и интеграции ChecklistBridge (ДЕМО ВЕРСИЯ).</Description>
+  </PropertyGroup>
+
+</Project>

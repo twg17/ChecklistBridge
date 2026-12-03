@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ChecklistBridge.Core/ChecklistBridge.Core.csproj" />
+  <Project Path="ChecklistBridge.Wpf/ChecklistBridge.Wpf.csproj" />
+</Solution>

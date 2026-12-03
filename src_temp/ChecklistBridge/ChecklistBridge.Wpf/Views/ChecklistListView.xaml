@@ -1,0 +1,130 @@
+<UserControl x:Class="ChecklistBridge.Wpf.Views.ChecklistListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:views="clr-namespace:ChecklistBridge.Wpf.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="850">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" MinWidth="200" />
+            <ColumnDefinition Width="5" />
+            <ColumnDefinition Width="*" MinWidth="400" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая панель: Список шаблонов -->
+        <Border Grid.Column="0" Background="#FAFAFA" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <!-- Верхняя шапка -->
+                <Border DockPanel.Dock="Top" Background="#F0F4F8" Padding="10,8" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="Шаблоны чеклистов" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                            <Button DockPanel.Dock="Right" Content="⟳ Обновить" Padding="10,4" 
+                                    Background="#2563EB" Foreground="White" FontWeight="Bold" BorderThickness="0"
+                                    Command="{Binding RefreshTemplatesCommand}" ToolTip="Обновить реестр шаблонов" />
+                        </DockPanel>
+
+                        <!-- Кнопки создания и удаления -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="+ Новый шаблон" 
+                                    Background="#10B981" Foreground="White" FontWeight="Bold" Padding="8,5" BorderThickness="0" Margin="0,0,6,0"
+                                    Command="{Binding CreateTemplateCommand}" />
+                            <Button Grid.Column="1" Content="🗑️ Удалить" 
+                                    Background="#EF4444" Foreground="White" Padding="8,5" BorderThickness="0"
+                                    Command="{Binding DeleteTemplateCommand}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Список шаблонов -->
+                <ListBox ItemsSource="{Binding Templates}" 
+                         SelectedItem="{Binding SelectedTemplate}"
+                         BorderThickness="0" Background="Transparent"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10,8" Margin="3,2" Background="White" CornerRadius="4" BorderBrush="#E5E7EB" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Description}" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap" />
+                                    <DockPanel Margin="0,3,0,0">
+                                        <TextBlock Text="{Binding Code, StringFormat='Код: {0}'}" FontSize="11" Foreground="#6B7280" />
+                                        <TextBlock Text="{Binding Items.Count, StringFormat='Шагов: {0}'}" FontSize="11" Foreground="#2563EB" FontWeight="Medium" HorizontalAlignment="Right" />
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="#E0E0E0" />
+
+        <!-- Правая панель: Просмотр выбранного шаблона -->
+        <Grid Grid.Column="2" Margin="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Карточка заголовка -->
+            <Border Grid.Row="0" Margin="0,0,0,10" Padding="12,10" Background="#F8FAFC" CornerRadius="6" BorderBrush="#E2E8F0" BorderThickness="1">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="+ Создать задачу по этому шаблону" 
+                                Background="#2563EB" Foreground="White" FontWeight="Bold" Padding="14,8" BorderThickness="0"
+                                Command="{Binding CreateTaskForSelectedTemplateCommand}" />
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Text="{Binding SelectedTemplate.Description, FallbackValue='Выберите шаблон из списка'}"
+                                   FontWeight="Bold" FontSize="16" Foreground="#0F172A" />
+                        <TextBlock Text="{Binding SelectedTemplate.Id, StringFormat='UUID: {0}'}" 
+                                   FontSize="11" Foreground="#64748B" Margin="0,3,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Вкладки: Таблица шагов / Графическая схема -->
+            <TabControl Grid.Row="1" BorderBrush="#CBD5E1">
+                <!-- Вкладка 1: Графическая схема бизнес-процесса -->
+                <TabItem Header="📊 Графическая схема (граф)" FontSize="13" Padding="10,5">
+                    <views:ChecklistGraphView DataContext="{Binding SelectedTemplate}" />
+                </TabItem>
+
+                <!-- Вкладка 2: Табличный вид шагов -->
+                <TabItem Header="📋 Таблица параметров шагов" FontSize="13" Padding="10,5">
+                    <DataGrid ItemsSource="{Binding SelectedTemplate.Items}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              IsReadOnly="True"
+                              GridLinesVisibility="Horizontal"
+                              HeadersVisibility="Column"
+                              BorderThickness="1"
+                              BorderBrush="#E5E7EB"
+                              Background="White"
+                              AlternatingRowBackground="#F9FAFB">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№" Binding="{Binding LineNumber}" Width="45" />
+                            <DataGridTextColumn Header="Описание шага" Binding="{Binding TaskDescription}" Width="*" />
+                            <DataGridTextColumn Header="Тип фигуры" Binding="{Binding ShapeType}" Width="100" />
+                            <DataGridTextColumn Header="X" Binding="{Binding X}" Width="55" />
+                            <DataGridTextColumn Header="Y" Binding="{Binding Y}" Width="55" />
+                            <DataGridTextColumn Header="След. 1" Binding="{Binding NextStep}" Width="65" />
+                            <DataGridTextColumn Header="След. 2" Binding="{Binding NextStep2}" Width="65" />
+                            <DataGridTextColumn Header="След. 3" Binding="{Binding NextStep3}" Width="65" />
+                            <DataGridTextColumn Header="След. 4" Binding="{Binding NextStep4}" Width="65" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Grid>
+</UserControl>

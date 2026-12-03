@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyTitle>Редактор бизнес-процессов — Деинсталлятор (ДЕМО ВЕРСИЯ)</AssemblyTitle>
+    <Description>Программа удаления компонентов ChecklistBridge (ДЕМО ВЕРСИЯ).</Description>
+    <ApplicationIcon>..\Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>..\Assets\admin.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ChecklistBridge.Installer.Common\ChecklistBridge.Installer.Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="..\Assets\app.ico" Link="Assets\app.ico" />
+    <Resource Include="..\Assets\logo.png" Link="Assets\logo.png" />
+  </ItemGroup>
+</Project>

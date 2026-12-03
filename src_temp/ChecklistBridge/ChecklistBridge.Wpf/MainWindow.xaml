@@ -1,0 +1,118 @@
+<Window x:Class="ChecklistBridge.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:ChecklistBridge.Wpf.Views"
+        mc:Ignorable="d"
+        Title="Редактор бизнес-процессов" 
+        Icon="/Assets/app.ico"
+        Height="720" Width="1120" 
+        MinHeight="520" MinWidth="820"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель: Брендинг и подключение к шлюзу -->
+        <Border Grid.Row="0" Background="#0F172A" Padding="14,10">
+            <DockPanel LastChildFill="True">
+                <!-- Заголовок и логотип слева -->
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,18,0">
+                    <Image Source="/Assets/logo.png" Width="32" Height="32" Margin="0,0,10,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Редактор бизнес-процессов" FontWeight="Bold" FontSize="15" Foreground="White" />
+                        <TextBlock Text="ChecklistBridge v1.0.0" FontSize="10.5" Foreground="#94A3B8" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Кнопки справа -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Подключить" 
+                            Command="{Binding ConnectCommand}" 
+                            FontWeight="Bold" 
+                            Padding="12,7" 
+                            Background="#2563EB" 
+                            Foreground="White" 
+                            BorderThickness="0" 
+                            Margin="6,0,0,0" />
+                    <Button Content="Обновить всё" 
+                            Command="{Binding RefreshAllCommand}" 
+                            FontWeight="SemiBold"
+                            Padding="11,7" 
+                            Background="#334155" 
+                            Foreground="White" 
+                            BorderBrush="#64748B"
+                            BorderThickness="1" 
+                            Margin="6,0,0,0" />
+                    <Button Content="Настройки"
+                            Padding="10,7"
+                            Background="#1E293B"
+                            Foreground="#E2E8F0"
+                            BorderBrush="#475569"
+                            BorderThickness="1"
+                            Margin="6,0,0,0"
+                            Click="SettingsButton_Click" />
+                    <Button Content="О программе"
+                            Padding="10,7"
+                            Background="#1E293B"
+                            Foreground="#E2E8F0"
+                            BorderBrush="#475569"
+                            BorderThickness="1"
+                            Margin="6,0,0,0"
+                            Click="AboutButton_Click" />
+                </StackPanel>
+
+                <!-- Поля подключения по центру -->
+                <WrapPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,10,0">
+                        <TextBlock Text="URL:" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBox Text="{Binding BaseUrl, UpdateSourceTrigger=PropertyChanged}" Width="195" Padding="6,4" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,10,0">
+                        <TextBlock Text="Логин:" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Width="95" Padding="6,4" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
+                        <TextBlock Text="Пароль:" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <PasswordBox x:Name="PasswordBoxField" Width="95" Padding="6,4" PasswordChanged="PasswordBoxField_PasswordChanged" />
+                    </StackPanel>
+                </WrapPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Центральная область: Вкладки с чек-листами -->
+        <TabControl Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="#E2E8F0">
+            <TabItem Header="Шаблоны чек-листов" FontSize="13" Padding="12,6">
+                <views:ChecklistListView />
+            </TabItem>
+            <TabItem Header="Задачи для выполнения" FontSize="13" Padding="12,6">
+                <views:TaskListView />
+            </TabItem>
+        </TabControl>
+
+        <!-- Нижний StatusBar -->
+        <StatusBar Grid.Row="2" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="8,4">
+            <StatusBarItem>
+                <Ellipse Width="10" Height="10" 
+                         Fill="{Binding IsConnected, Converter={StaticResource BoolToGreenConverter}}" 
+                         Stroke="#CBD5E1" StrokeThickness="1" Margin="0,0,6,0" />
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="#334155" />
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ProgressBar IsIndeterminate="True" Width="90" Height="12" Margin="0,0,12,0"
+                                 Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <TextBlock Text="ДЕМО ВЕРСИЯ" FontSize="11" Foreground="#94A3B8" />
+                </StackPanel>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

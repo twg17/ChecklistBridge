@@ -1,0 +1,29 @@
+# Сборка .NET и временные каталоги
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Промежуточные и крупные артефакты установщиков (>100 МБ — загружаются в GitHub Releases)
+1C_Base/
+src_temp/ChecklistBridge/_stage_build/
+src_temp/ChecklistBridge/payloads/
+src_temp/ChecklistBridge/Assets/redist/*.exe
+dist/*.exe
+
+# Опубликованные self-contained бинарники (восстанавливаются скриптом build-installers.ps1)
+WPF_App/*.dll
+WPF_App/*.exe
+WPF_App/*.json
+WPF_App/*.pdb
+Web_Server/*.dll
+Web_Server/*.exe
+Web_Server/*.pdb
+Web_Server/runtimes/
+Web_Server/ru/
+Web_Server/data/
+
+# Логи и временные файлы
+*.log
+*.tmp

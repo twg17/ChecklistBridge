@@ -1,0 +1,102 @@
+<Window x:Class="ChecklistBridge.Installer.Common.OneSLocationDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Укажите расположение 1С (необязательно)"
+        Height="535" Width="590"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/app.ico"
+        Background="#F8FAFC">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Укажите расположение 1С (необязательно)" FontSize="16" FontWeight="Bold" Foreground="#0F172A" />
+            <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#475569" Margin="0,4,0,0"
+                       Text="Укажите путь к платформе 1С, базу, логин и пароль или установите без синхронизации с 1С (локальный демо-режим)." />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#FFFBEB" BorderBrush="#FDE68A" BorderThickness="1" CornerRadius="6" Padding="10,7" Margin="0,0,0,10">
+            <CheckBox x:Name="DisableOneSCheck"
+                      Content="Работать без 1С (не подключать синхронизацию — поля ниже не требуются)"
+                      FontSize="12" FontWeight="SemiBold" Foreground="#92400E"
+                      Checked="DisableOneS_Changed" Unchecked="DisableOneS_Changed" />
+        </Border>
+
+        <!-- Поле 1: Папка платформы 1С -->
+        <StackPanel Grid.Row="2" x:Name="OneSPlatformGroup" Margin="0,0,0,10">
+            <DockPanel Margin="0,0,0,4">
+                <TextBlock Text="1. Папка платформы 1С (где 1cv8.exe / comcntr.dll, необязательно):" FontWeight="SemiBold" FontSize="12" Foreground="#1E293B" />
+                <Button Content="Подсказка из реестра" HorizontalAlignment="Right" Padding="8,2" FontSize="11"
+                        Background="#E2E8F0" Foreground="#334155" BorderThickness="0" Click="SuggestFromRegistry_Click" />
+            </DockPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="PlatformPathBox" Padding="8,6" FontSize="12" TextChanged="AnyInput_Changed" />
+                <Button Grid.Column="1" Content="Обзор…" Padding="14,6" Margin="8,0,0,0" Background="#334155" Foreground="White" BorderThickness="0" Click="BrowsePlatform_Click" />
+            </Grid>
+        </StackPanel>
+
+        <!-- Поле 2: Папка информационной базы -->
+        <StackPanel Grid.Row="3" x:Name="OneSInfobaseGroup" Margin="0,0,0,10">
+            <TextBlock Text="2. Папка информационной базы 1С (где 1Cv8.1CD, необязательно):" FontWeight="SemiBold" FontSize="12" Foreground="#1E293B" Margin="0,0,0,4" />
+            <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="InfobasePathBox" Padding="8,6" FontSize="12" TextChanged="AnyInput_Changed" />
+                <Button Grid.Column="1" Content="Обзор…" Padding="14,6" Margin="8,0,0,0" Background="#334155" Foreground="White" BorderThickness="0" Click="BrowseInfobase_Click" />
+            </Grid>
+            <CheckBox x:Name="UseDemoBaseCheck" Content="Использовать встроенную демо-базу при отсутствии рабочей базы" FontSize="12" Foreground="#334155" Checked="DemoCheck_Changed" Unchecked="DemoCheck_Changed" />
+        </StackPanel>
+
+        <!-- Поле 3: Логин и пароль 1С -->
+        <Grid Grid.Row="4" x:Name="OneSCredentialsGroup" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="3. Логин 1С (необязательно):" FontWeight="SemiBold" FontSize="12" Foreground="#1E293B" Margin="0,0,0,4" />
+                <TextBox x:Name="UsernameBox" Padding="8,6" FontSize="12" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="4. Пароль 1С (необязательно, DPAPI):" FontWeight="SemiBold" FontSize="12" Foreground="#1E293B" Margin="0,0,0,4" />
+                <PasswordBox x:Name="PasswordBox" Padding="8,6" FontSize="12" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Место для результата проверки / сообщения об ошибке -->
+        <Border Grid.Row="5" x:Name="StatusBorder" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,2,0,10">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBlock x:Name="ValidationMessageText" TextWrapping="Wrap" FontSize="12" Foreground="#334155"
+                           Text="Поля 1С необязательны: заполните их для подключения или нажмите «Продолжить без синхронизации» / «ОК»." />
+            </ScrollViewer>
+        </Border>
+
+        <!-- Кнопки -->
+        <Grid Grid.Row="6">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button Content="Проверить" Padding="12,7" Margin="0,0,8,0" Background="#E2E8F0" Foreground="#0F172A" FontWeight="SemiBold" BorderThickness="0" Click="Validate_Click" />
+                <Button x:Name="SkipSyncButton" Content="Продолжить без синхронизации" Padding="10,7" Background="#FEF3C7" Foreground="#92400E" BorderBrush="#F59E0B" BorderThickness="1" Click="ContinueWithoutSync_Click" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Отмена" Padding="14,7" Margin="0,0,8,0" Background="#E2E8F0" BorderThickness="0" Click="Cancel_Click" />
+                <Button Content="ОК" Width="90" Padding="14,7" Background="#2563EB" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="Ok_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyTitle>Редактор бизнес-процессов — Полный установщик (ДЕМО ВЕРСИЯ)</AssemblyTitle>
+    <Description>Автономный полный установщик WPF-клиента, веб-службы Kestrel и синхронизации 1С ChecklistBridge (ДЕМО ВЕРСИЯ).</Description>
+    <ApplicationIcon>..\Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>..\Assets\admin.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ChecklistBridge.Installer.Common\ChecklistBridge.Installer.Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="..\Assets\app.ico" Link="Assets\app.ico" />
+    <Resource Include="..\Assets\logo.png" Link="Assets\logo.png" />
+    <EmbeddedResource Include="..\payloads\full\payload.zip" Condition="Exists('..\payloads\full\payload.zip')" LogicalName="payload.zip" />
+    <EmbeddedResource Include="..\Assets\redist\vc_redist.x64.exe" Condition="Exists('..\Assets\redist\vc_redist.x64.exe')" LogicalName="vc_redist.x64.exe" />
+  </ItemGroup>
+</Project>
